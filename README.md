@@ -23,3 +23,6 @@ Windows için Türkçe, yerel çalışan şifre kasası.
 
 Windows üzerinde Python 3.10+ ve .NET Framework derleyicisi gerekir. Uygulama EXE'sini üretmek için `python -m pip install -r requirements.txt`, ardından `python -m PyInstaller --noconfirm --onefile --windowed --name SifreKasasi --distpath .\release password_vault.py` çalıştır. Son olarak `setup.ps1`, kurulum paketi `Setup.exe` dosyasını oluşturur. Uygulamayı kullanacak bilgisayarda Python gerekmez.
 
+## GitHub Actions ile EXE alma
+
+Depodaki `Actions` sekmesinde `Build Windows installer` akışını `Run workflow` ile çalıştır. İşlem bitince başarılı çalıştırmanın `SifreKasasi-Windows` artifact'ini indir; içinde `Setup.exe` ve uygulama EXE'si bulunur.
