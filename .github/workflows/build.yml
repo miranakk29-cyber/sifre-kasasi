@@ -3,12 +3,16 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+    tags: ['v*']
     paths:
       - 'password_vault.py'
       - 'requirements.txt'
       - 'installer.cs'
       - 'setup.ps1'
       - '.github/workflows/build.yml'
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -29,5 +33,13 @@ jobs:
         with:
           name: SifreKasasi-Windows
           path: |
+            Setup.exe
+            release/SifreKasasi.exe
+      - name: Attach executables to version release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Sifre Kasası ${{ github.ref_name }}
+          files: |
             Setup.exe
             release/SifreKasasi.exe
