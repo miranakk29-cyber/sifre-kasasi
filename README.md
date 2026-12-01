@@ -1,28 +1,70 @@
 # Şifre Kasası
 
-Windows için Türkçe, yerel çalışan şifre kasası.
+Windows için tasarlanmış, yerel çalışan ve ana şifreyle korunan kişisel şifre kasası.
 
-## Kurulum ve kullanım
+> Kayıtlarını tek bir yerde, sade bir arayüzle yönet. Uygulama internete ihtiyaç duymadan çalışır.
 
-- `Setup.exe` dosyasını çift tıkla. Uygulamayı kullanıcı programlar klasörüne kurar; Başlat menüsüne ve masaüstüne kısayol ekler.
-- Kurulum veya uygulama için Python yüklemek gerekmez. Kurulumdan sonra uygulama Başlat menüsünden açılır.
-- İlk açılışta Türkçe veya İngilizce seç. Sonradan üst çubuktaki dil menüsünden değiştirebilirsin; tercih `settings.json` dosyasında tutulur.
-- İlk açılışta ana şifreni iki kez belirle. Kayıt eklemek için `Yeni kayıt` düğmesini kullan.
-- Ana şifreyi değiştirmek için kasayı açtıktan sonra `Ana şifreyi değiştir` düğmesine bas. Mevcut şifre doğrulanır, kayıtların yeni şifreyle yeniden şifrelenir.
-- Ana şifre penceresi açıldığında kasa ana penceresi gizli kalır.
-- Beklenmeyen bir açılış hatasında ayrıntılar `%LOCALAPPDATA%\SifreKasasi\crash.log` dosyasına yazılır.
+## Başlamak için
 
-## Kasa ve ana şifre
+1. [v1.00 sürüm sayfasını](https://github.com/miranakk29-cyber/sifre-kasasi/releases/tag/v1.00) aç.
+2. **Setup.exe** dosyasını indir ve çift tıkla.
+3. Kurulum tamamlanınca masaüstündeki veya Başlat menüsündeki **Şifre Kasası** kısayolunu aç.
+4. İlk açılışta dili seç, ardından ana şifreni iki kez belirle.
 
-- Şifreli kasa `%LOCALAPPDATA%\SifreKasasi\vault.bin` konumunda AES-256-GCM ile saklanır. Ana şifrenin kendisi kaydedilmez.
-- Ana şifre unutulursa mevcut kayıtlar açılamaz. Şifreyi değiştirmek için mevcut şifre gerekir. Eski şifre olmadan kasayı sıfırlamak kayıtları siler.
-- Kasa dosyasının yedeğini alabilirsin. Yedek de şifreli olur; ana şifreni ayrıca güvenli tut.
-- Bu uygulama bağımsız güvenlik denetiminden geçmemiştir. Kötü amaçlı yazılım bulaşmış ya da başkasının açık erişimi olan bilgisayara karşı mutlak koruma sağlamaz.
+Kurulum ve kullanım için Python yüklemen gerekmez. Uygulama Windows’a kurulduktan sonra doğrudan kısayoldan çalışır.
+
+## Öne çıkan özellikler
+
+| Özellik | Açıklama |
+| --- | --- |
+| Yerel çalışma | Kasa verileri bilgisayarda tutulur; hesap veya bulut bağlantısı gerekmez. |
+| Ana şifre | Kasa tek bir ana şifreyle açılır. Ana şifrenin kendisi kaydedilmez. |
+| Şifreli kayıtlar | Kayıtlar AES-256-GCM ile şifrelenmiş kasa dosyasında saklanır. |
+| Takma adlar | Kayıtlarını “E-posta”, “Oyun hesabı” gibi adlarla kolayca bulabilirsin. |
+| Dil seçimi | Türkçe ve İngilizce arayüz arasında istediğin zaman geçebilirsin. |
+| Güvenli pencereler | Ana şifre ekranı açıkken kasa penceresi gizli kalır. |
+| Masaüstü kısayolu | Kurulum sihirbazı Başlat menüsüne ve masaüstüne kısayol ekler. |
+
+## Günlük kullanım
+
+- Yeni kayıt eklemek için **Yeni kayıt** düğmesine bas.
+- Her kayda bir takma ad, kullanıcı adı ve şifre verebilirsin.
+- Ana şifreyi değiştirmek için kasa açıkken **Ana şifreyi değiştir** seçeneğini kullan. Mevcut şifre doğrulandıktan sonra kayıtlar yeni ana şifreyle yeniden şifrelenir.
+- Dil tercihi uygulamanın ayarlarında saklanır ve sonraki açılışta korunur.
+
+## Verilerin nerede tutulur?
+
+Şifreli kasa dosyası şu konumda bulunur:
+
+```text
+%LOCALAPPDATA%\SifreKasasi\vault.bin
+```
+
+Ana şifre unutulursa mevcut kayıtlar açılamaz. Eski ana şifre olmadan kasayı sıfırlamak kayıtları siler. Kasa dosyasının yedeğini alabilirsin; yedek de şifreli olur. Yedeği açmak için ana şifreni ayrıca güvenli tut.
+
+Beklenmeyen bir açılış hatasında ayrıntılar şu dosyaya yazılır:
+
+```text
+%LOCALAPPDATA%\SifreKasasi\crash.log
+```
 
 ## Geliştirici derlemesi
 
-Windows üzerinde Python 3.10+ ve .NET Framework derleyicisi gerekir. Uygulama EXE'sini üretmek için `python -m pip install -r requirements.txt`, ardından `python -m PyInstaller --noconfirm --onefile --windowed --name SifreKasasi --distpath .\release password_vault.py` çalıştır. Son olarak `setup.ps1`, kurulum paketi `Setup.exe` dosyasını oluşturur. Uygulamayı kullanacak bilgisayarda Python gerekmez.
+Windows üzerinde Python 3.10+ ve .NET Framework derleyicisi gerekir:
 
-## GitHub Actions ile EXE alma
+```powershell
+python -m pip install -r requirements.txt
+python -m PyInstaller --noconfirm --onefile --windowed --name SifreKasasi --distpath .\release password_vault.py
+.\setup.ps1
+```
 
-Depodaki `Actions` sekmesinde `Build Windows installer` akışını `Run workflow` ile çalıştır. İşlem bitince başarılı çalıştırmanın `SifreKasasi-Windows` artifact'ini indir; içinde `Setup.exe` ve uygulama EXE'si bulunur.
+Son komut kurulum paketi olan `Setup.exe` dosyasını oluşturur. Kurulum paketiyle uygulamayı kullanacak bilgisayarda Python gerekmez.
+
+## Güvenlik notu
+
+Bu proje bağımsız bir güvenlik denetiminden geçmemiştir. Ana şifreni kimseyle paylaşma ve bilgisayarını güncel, güvenilir bir Windows hesabıyla kullan. Kötü amaçlı yazılım bulaşmış veya başkasının açık erişimi olan bir bilgisayarda hiçbir yerel uygulama mutlak koruma sağlayamaz.
+
+## Sürüm
+
+Güncel Windows kurulumu: [Şifre Kasası v1.00](https://github.com/miranakk29-cyber/sifre-kasasi/releases/tag/v1.00)
+
