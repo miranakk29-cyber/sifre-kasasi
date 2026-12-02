@@ -13,6 +13,12 @@ Windows için tasarlanmış, yerel çalışan ve ana şifreyle korunan kişisel 
 
 Kurulum ve kullanım için Python yüklemen gerekmez. Uygulama Windows’a kurulduktan sonra doğrudan kısayoldan çalışır.
 
+### Başka bir bilgisayara kurulum
+
+Kurulum için proje klasörünü, Python’u veya `release` klasörünü taşıman gerekmez. Yalnızca sürüm sayfasındaki `Setup.exe` dosyasını indirmen yeterlidir. Kurucu uygulama EXE’sini kendi içinde taşır; çalıştığı bilgisayarda gerekli klasörleri ve kısayolları kendisi oluşturur.
+
+> İndirme konumu: [Şifre Kasası v1.00 → Setup.exe](https://github.com/miranakk29-cyber/sifre-kasasi/releases/download/v1.00/Setup.exe)
+
 ## Öne çıkan özellikler
 
 | Özellik | Açıklama |
