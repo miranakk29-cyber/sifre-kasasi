@@ -7,17 +7,16 @@ Windows için tasarlanmış, yerel çalışan ve ana şifreyle korunan kişisel 
 ## Başlamak için
 
 1. [v1.00 sürüm sayfasını](https://github.com/miranakk29-cyber/sifre-kasasi/releases/tag/v1.00) aç.
-2. **Setup.exe** dosyasını indir ve çift tıkla.
-3. Kurulum tamamlanınca masaüstündeki veya Başlat menüsündeki **Şifre Kasası** kısayolunu aç.
-4. İlk açılışta dili seç, ardından ana şifreni iki kez belirle.
+2. **SifreKasasi-portable.exe** dosyasını indir ve çift tıkla.
+3. İlk açılışta dili seç, ardından ana şifreni iki kez belirle.
 
-Kurulum ve kullanım için Python yüklemen gerekmez. Uygulama Windows’a kurulduktan sonra doğrudan kısayoldan çalışır.
+Kurulum veya Python yüklemen gerekmez. Taşınabilir EXE doğrudan çalışır; istersen dosyaya sağ tıklayıp masaüstüne kısayol oluşturabilirsin.
 
-### Başka bir bilgisayara kurulum
+### Başka bir bilgisayarda kullanım
 
-Kurulum için proje klasörünü, Python’u veya `release` klasörünü taşıman gerekmez. Yalnızca sürüm sayfasındaki `Setup.exe` dosyasını indirmen yeterlidir. Kurucu uygulama EXE’sini kendi içinde taşır; çalıştığı bilgisayarda gerekli klasörleri ve kısayolları kendisi oluşturur.
+Proje klasörünü, Python’u veya `release` klasörünü taşıman gerekmez. Yalnızca sürüm sayfasındaki taşınabilir EXE’yi indirip çalıştırman yeterlidir.
 
-> İndirme konumu: [Şifre Kasası v1.00 → Setup.exe](https://github.com/miranakk29-cyber/sifre-kasasi/releases/download/v1.00/Setup.exe)
+> İndirme konumu: [Şifre Kasası v1.00 → SifreKasasi-portable.exe](https://github.com/miranakk29-cyber/sifre-kasasi/releases/download/v1.00/SifreKasasi-portable.exe)
 
 ## Öne çıkan özellikler
 
@@ -29,7 +28,7 @@ Kurulum için proje klasörünü, Python’u veya `release` klasörünü taşım
 | Takma adlar | Kayıtlarını “E-posta”, “Oyun hesabı” gibi adlarla kolayca bulabilirsin. |
 | Dil seçimi | Türkçe ve İngilizce arayüz arasında istediğin zaman geçebilirsin. |
 | Güvenli pencereler | Ana şifre ekranı açıkken kasa penceresi gizli kalır. |
-| Masaüstü kısayolu | Kurulum sihirbazı Başlat menüsüne ve masaüstüne kısayol ekler. |
+| Taşınabilir kullanım | Kurulum gerektirmeden doğrudan çalışır. |
 
 ## Günlük kullanım
 
@@ -43,7 +42,7 @@ Kurulum için proje klasörünü, Python’u veya `release` klasörünü taşım
 Şifreli kasa dosyası şu konumda bulunur:
 
 ```text
-%LOCALAPPDATA%\SifreKasasi\vault.bin
+%LOCALAPPDATA%\\SifreKasasi\\vault.bin
 ```
 
 Ana şifre unutulursa mevcut kayıtlar açılamaz. Eski ana şifre olmadan kasayı sıfırlamak kayıtları siler. Kasa dosyasının yedeğini alabilirsin; yedek de şifreli olur. Yedeği açmak için ana şifreni ayrıca güvenli tut.
@@ -51,7 +50,7 @@ Ana şifre unutulursa mevcut kayıtlar açılamaz. Eski ana şifre olmadan kasay
 Beklenmeyen bir açılış hatasında ayrıntılar şu dosyaya yazılır:
 
 ```text
-%LOCALAPPDATA%\SifreKasasi\crash.log
+%LOCALAPPDATA%\\SifreKasasi\\crash.log
 ```
 
 ## Geliştirici derlemesi
@@ -60,11 +59,11 @@ Windows üzerinde Python 3.10+ ve .NET Framework derleyicisi gerekir:
 
 ```powershell
 python -m pip install -r requirements.txt
-python -m PyInstaller --noconfirm --onefile --windowed --name SifreKasasi --distpath .\release password_vault.py
-.\setup.ps1
+python -m PyInstaller --noconfirm --onefile --windowed --name SifreKasasi --distpath .\\release password_vault.py
+.\\setup.ps1
 ```
 
-Son komut kurulum paketi olan `Setup.exe` dosyasını oluşturur. Kurulum paketiyle uygulamayı kullanacak bilgisayarda Python gerekmez.
+PyInstaller komutu taşınabilir `SifreKasasi.exe` dosyasını oluşturur. Oluşturulan EXE, Python kurulumu olmayan Windows bilgisayarlarında çalışır.
 
 ## Güvenlik notu
 
@@ -72,5 +71,4 @@ Bu proje bağımsız bir güvenlik denetiminden geçmemiştir. Ana şifreni kims
 
 ## Sürüm
 
-Güncel Windows kurulumu: [Şifre Kasası v1.00](https://github.com/miranakk29-cyber/sifre-kasasi/releases/tag/v1.00)
-
+Güncel Windows sürümü: [Şifre Kasası v1.00](https://github.com/miranakk29-cyber/sifre-kasasi/releases/tag/v1.00)
